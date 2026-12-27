@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="mysuruGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4DF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#EBD3B4" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="180" fill="url(#mysuruGlow)"/>
+  <g fill="#D9B790" opacity="0.45">
+    <path d="M0 180 L0 128 L38 128 L38 92 Q58 64 78 92 L78 128 L120 128 L120 105 L155 105 L155 82 Q175 56 195 82 L195 105 L245 105 L245 78 L272 52 L299 78 L299 105 L340 105 L340 72 Q400 22 460 72 L460 105 L501 105 L501 78 L528 52 L555 78 L555 105 L605 105 L605 82 Q625 56 645 82 L645 105 L680 105 L680 128 L722 128 L722 92 Q742 64 762 92 L762 128 L800 128 L800 180 Z"/>
+  </g>
+  <g fill="#B68B60" opacity="0.35">
+    <circle cx="400" cy="40" r="6"/>
+    <path d="M350 180 L350 135 Q370 112 390 135 L390 180 Z"/>
+    <path d="M410 180 L410 135 Q430 112 450 135 L450 180 Z"/>
+    <path d="M250 180 L250 142 Q265 122 280 142 L280 180 Z"/>
+    <path d="M520 180 L520 142 Q535 122 550 142 L550 180 Z"/>
+  </g>
+  <path d="M0 164 Q200 152 400 164 T800 164 L800 180 L0 180 Z" fill="#C9A27A" opacity="0.3"/>
+</svg>

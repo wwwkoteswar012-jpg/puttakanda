@@ -1,0 +1,17 @@
+OPTIONAL SCREENSHOTS FOLDER
+==========================
+
+Place any real Instagram or WhatsApp conversation screenshots here
+(for example: instagram-1.png, instagram-2.png, care-1.png).
+
+Then register their paths inside `script.js` under `OPTIONAL_ASSETS`:
+
+  instagramScreenshots: [
+    { src: 'assets/screenshots/instagram-1.png', alt: 'Funny conversation on Instagram' }
+  ],
+  careScreenshots: [
+    { src: 'assets/screenshots/care-1.png', alt: 'Your comforting messages' }
+  ]
+
+If no screenshots are configured or files are missing, the website automatically
+and gracefully hides empty gallery areas so nothing looks broken.

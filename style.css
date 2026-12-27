@@ -1,0 +1,1342 @@
+/* ==========================================================================
+   YOU HAVE ME, TOO — Digital Friendship Storybook Stylesheet
+   Palette:
+     Lavender:    #E8DDF5
+     Sky Blue:    #DCEAF7
+     Cream:       #FFF4DF
+     Soft Yellow: #F8E5A9
+     Purple:      #75648F
+     Readable Ink:#2E243D / #4B3E60
+     Mysuru Warm: #3B261D / #6B4423
+   ========================================================================== */
+
+:root {
+  --lavender: #E8DDF5;
+  --skyblue: #DCEAF7;
+  --cream: #FFF4DF;
+  --softyellow: #F8E5A9;
+  --purple: #75648F;
+  --purple-dark: #584771;
+  --ink: #2E243D;
+  --ink-soft: #4B3E60;
+  --espresso: #3B261D;
+  --coffee: #6B4423;
+  --shadow-soft: 0 12px 34px -10px rgba(88, 71, 113, 0.18);
+  --shadow-card: 0 8px 24px -8px rgba(46, 36, 61, 0.12);
+  --radius-card: 1.5rem;
+}
+
+/* Base & Offline Utility Safety Net */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(155deg, var(--lavender) 0%, var(--cream) 52%, var(--skyblue) 100%);
+  background-attachment: fixed;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Lightweight Offline Layout Fallbacks (safely overridden when Tailwind CDN loads) */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.max-w-xl { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-4xl { max-width: 56rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.p-4 { padding: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.mt-4 { margin-top: 1rem; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.w-full { width: 100%; }
+.rounded-full { border-radius: 9999px; }
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:col-span-2 { grid-column: span 2 / span 2; }
+  .lg\:col-span-3 { grid-column: span 3 / span 3; }
+}
+
+.font-hand {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, Cambria, serif;
+}
+
+/* Accessible Skip Link & Focus Indicators */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--purple-dark);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.75rem 0;
+  z-index: 100;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+/* Ambient Background Sparkles */
+.ambient-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-star {
+  position: absolute;
+  color: var(--purple);
+  opacity: 0.25;
+  font-size: 1.25rem;
+  animation: floatTwinkle 7s ease-in-out infinite;
+}
+
+.star-1 { top: 12%; left: 8%; animation-delay: 0s; }
+.star-2 { top: 24%; right: 11%; animation-delay: 1.4s; font-size: 1.5rem; }
+.star-3 { top: 55%; left: 6%; animation-delay: 2.8s; }
+.star-4 { top: 68%; right: 8%; animation-delay: 0.9s; }
+.star-5 { bottom: 16%; left: 18%; animation-delay: 3.5s; }
+.star-6 { top: 38%; right: 20%; animation-delay: 2.1s; }
+
+/* Main Layout & Chapter Transitions */
+.storybook-main {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 5.5rem; /* Keeps floating music button clear of bottom controls */
+}
+
+.chapter-section {
+  min-height: 100vh;
+}
+
+.chapter-section.is-active {
+  animation: chapterFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Shared Cards & Typography Components */
+.paper-card {
+  background: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(117, 100, 143, 0.18);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 640px) {
+  .paper-card {
+    padding: 2.25rem;
+  }
+}
+
+.letter-paper-card {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 244, 223, 0.96) 0px,
+      rgba(255, 244, 223, 0.96) 33px,
+      rgba(117, 100, 143, 0.11) 34px
+    );
+  border: 1px solid rgba(117, 100, 143, 0.22);
+  border-radius: var(--radius-card);
+  padding: 1.75rem 1.4rem;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .letter-paper-card {
+    padding: 2.5rem 2.75rem;
+  }
+}
+
+.letter-flower-corner {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 120px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.highlight-quote {
+  background: linear-gradient(135deg, rgba(232, 221, 245, 0.72), rgba(248, 229, 169, 0.55));
+  border-left: 4px solid var(--purple);
+  border-radius: 0 1.25rem 1.25rem 0;
+  padding: 1.25rem 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+/* Primary & Soft Buttons */
+.cta-primary-btn {
+  background: linear-gradient(135deg, #75648F 0%, #5c4b75 100%);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  min-height: 48px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(117, 100, 143, 0.42);
+}
+
+.cta-soft-btn {
+  background: var(--softyellow);
+  color: var(--ink);
+  border: 1px solid rgba(117, 100, 143, 0.25);
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta-soft-btn:hover {
+  background: #f5db8c;
+  transform: translateY(-1px);
+}
+
+.eyebrow-pill {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(117, 100, 143, 0.22);
+  color: var(--purple-dark);
+}
+
+/* ==========================================================================
+   CHAPTER 1: ANIMATED ENVELOPE & WELCOME REVEAL
+   ========================================================================== */
+.envelope-wrapper {
+  max-width: 340px;
+}
+
+.envelope-interactive {
+  background: transparent;
+  border: none;
+  padding: 0.75rem;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 1.5rem;
+}
+
+.envelope-scene {
+  position: relative;
+  width: 260px;
+  height: 175px;
+  margin: 1rem auto 0;
+  perspective: 900px;
+  animation: gentleBob 4s ease-in-out infinite;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #dfd1f0;
+  border-radius: 0.9rem;
+  border: 2px solid rgba(117, 100, 143, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  height: 135px;
+  background: var(--cream);
+  border-radius: 0.7rem;
+  border: 1px solid rgba(117, 100, 143, 0.22);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1.15rem;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f3ebfc 0%, #fff4df 100%);
+  border-radius: 0.9rem;
+  border: 2px solid rgba(117, 100, 143, 0.35);
+  clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 108px;
+  background: linear-gradient(180deg, #e2d3f4 0%, #ede3f9 100%);
+  border-top: 2px solid rgba(117, 100, 143, 0.35);
+  border-left: 2px solid rgba(117, 100, 143, 0.35);
+  border-right: 2px solid rgba(117, 100, 143, 0.35);
+  border-radius: 0.9rem 0.9rem 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: var(--softyellow);
+  border: 2px solid var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 12px rgba(117, 100, 143, 0.25);
+  z-index: 5;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.envelope-interactive.is-open .envelope-scene {
+  animation: none;
+}
+
+.envelope-interactive.is-open .envelope-flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope-interactive.is-open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.envelope-interactive.is-open .envelope-letter-peek {
+  transform: translateY(-48px);
+}
+
+.envelope-hint-pill {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(117, 100, 143, 0.25);
+  color: var(--purple-dark);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(117, 100, 143, 0.12);
+}
+
+.welcome-message-card.is-collapsed {
+  display: none;
+}
+
+.welcome-message-card.is-revealed {
+  display: block;
+  animation: letterUnfold 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   CHAPTER 2: HANDWRITTEN REVEAL
+   ========================================================================== */
+.chapter-note.is-active .handwrite-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: softRise 0.65s ease forwards;
+}
+
+.chapter-note.is-active .handwrite-reveal:nth-child(1) { animation-delay: 0.08s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(2) { animation-delay: 0.22s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(3) { animation-delay: 0.36s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(4) { animation-delay: 0.50s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(5) { animation-delay: 0.64s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(6) { animation-delay: 0.78s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(7) { animation-delay: 0.92s; }
+.chapter-note.is-active .handwrite-reveal:nth-child(8) { animation-delay: 1.06s; }
+
+/* ==========================================================================
+   CHAPTER 3: MYSURU WARM CREAM & COFFEE THEME
+   ========================================================================== */
+.chapter-mysuru {
+  background: linear-gradient(180deg, #fff4df 0%, #f9ebd2 55%, #f2dcc0 100%);
+  color: var(--espresso);
+}
+
+.mysuru-hero-card {
+  background: linear-gradient(135deg, #fffaf0 0%, #f7e7ce 100%);
+  border: 1px solid rgba(107, 68, 35, 0.2);
+  border-radius: var(--radius-card);
+  padding: 2rem 1.5rem 3.5rem;
+  box-shadow: 0 10px 28px -10px rgba(59, 38, 29, 0.18);
+}
+
+.mysuru-skyline-bg {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.warm-pill {
+  background: rgba(107, 68, 35, 0.12);
+  color: var(--coffee);
+}
+
+.memory-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fffaf2;
+  border: 1px solid rgba(107, 68, 35, 0.22);
+  border-radius: 1.25rem;
+  padding: 1.15rem;
+  box-shadow: 0 8px 20px -8px rgba(59, 38, 29, 0.14);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -8px rgba(107, 68, 35, 0.22);
+  border-color: var(--coffee);
+}
+
+.memory-card.is-highlighted {
+  background: #fff3db;
+  border-color: var(--coffee);
+  box-shadow: 0 0 0 3px rgba(248, 229, 169, 0.7), 0 12px 24px -8px rgba(107, 68, 35, 0.25);
+}
+
+.steam-line {
+  animation: steamRise 2.8s ease-in-out infinite;
+}
+
+.steam-2 {
+  animation-delay: 1.1s;
+}
+
+.warm-story-card {
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid rgba(107, 68, 35, 0.2);
+  border-radius: var(--radius-card);
+  padding: 1.6rem;
+  box-shadow: 0 10px 26px -10px rgba(59, 38, 29, 0.14);
+}
+
+@media (min-width: 640px) {
+  .warm-story-card {
+    padding: 2.25rem;
+  }
+}
+
+.highlight-quote-warm {
+  background: linear-gradient(135deg, #f7e3c3, #f8e5a9);
+  border-left: 4px solid var(--coffee);
+  border-radius: 0 1.25rem 1.25rem 0;
+  padding: 1.25rem 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--espresso);
+}
+
+/* ==========================================================================
+   CHAPTER 4: INSTAGRAM & PLAYFUL FLIRTING
+   ========================================================================== */
+.floating-laugh-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.emoji-float {
+  display: inline-block;
+  animation: gentleBob 3.2s ease-in-out infinite;
+}
+
+.e2 { animation-delay: 0.5s; }
+.e3 { animation-delay: 1s; }
+.e4 { animation-delay: 1.5s; }
+
+.flirting-spotlight-card {
+  background: linear-gradient(135deg, #f2e8ff 0%, #fff4df 55%, #dceaf7 100%);
+  border: 2px solid rgba(117, 100, 143, 0.35);
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  box-shadow: 0 16px 38px -12px rgba(117, 100, 143, 0.28);
+}
+
+@media (min-width: 640px) {
+  .flirting-spotlight-card {
+    padding: 2.25rem;
+  }
+}
+
+.spotlight-pill {
+  background: var(--softyellow);
+  color: var(--ink);
+  border: 1px solid rgba(117, 100, 143, 0.22);
+}
+
+.bouncing-emoji {
+  display: inline-block;
+  animation: playfulBounce 2.2s ease-in-out infinite;
+}
+
+.bouncing-text-badge {
+  background: var(--purple);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(117, 100, 143, 0.45);
+  animation: playfulBounce 2.6s ease-in-out infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bouncing-text-badge:hover {
+  background: var(--purple-dark);
+}
+
+.burst-zone {
+  position: relative;
+  height: 0;
+  overflow: visible;
+}
+
+.burst-particle {
+  position: absolute;
+  font-size: 1.35rem;
+  pointer-events: none;
+  animation: burstPop 1.3s ease-out forwards;
+}
+
+.ig-chat-frame {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(117, 100, 143, 0.22);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.ig-chat-header {
+  background: linear-gradient(90deg, #f3ebfc 0%, #fff4df 100%);
+  border-bottom: 1px solid rgba(117, 100, 143, 0.14);
+}
+
+.ig-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--lavender), var(--softyellow));
+  border: 2px solid var(--purple);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-bubble {
+  max-width: 88%;
+  padding: 0.85rem 1.05rem;
+  border-radius: 1.25rem 1.25rem 0.35rem 1.25rem;
+  margin-left: auto;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.ig-bubble-outgoing {
+  background: linear-gradient(135deg, #75648f 0%, #63517e 100%);
+  color: #ffffff;
+}
+
+.chapter-instagram.is-active .ig-bubble {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  animation: bubblePop 0.5s ease forwards;
+}
+
+.chapter-instagram.is-active .ig-bubble-anim-1 { animation-delay: 0.15s; }
+.chapter-instagram.is-active .ig-bubble-anim-2 { animation-delay: 0.45s; }
+.chapter-instagram.is-active .ig-bubble-anim-3 { animation-delay: 0.75s; }
+
+.vibe-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  border-radius: 1.15rem;
+  padding: 1rem 0.75rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease;
+}
+
+.vibe-card:hover {
+  transform: translateY(-4px);
+}
+
+.vibe-emoji {
+  display: block;
+  font-size: 1.85rem;
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   CHAPTER 5: BEAUTIFUL DAY TOGETHER (CLOCK & TIMELINE)
+   ========================================================================== */
+.clock-hour-hand {
+  transform-origin: 50px 50px;
+  animation: clockRotate 36s linear infinite;
+}
+
+.clock-minute-hand {
+  transform-origin: 50px 50px;
+  animation: clockRotate 10s linear infinite;
+}
+
+.day-icon-bob {
+  display: inline-block;
+  animation: gentleBob 3s ease-in-out infinite;
+}
+
+.d2 { animation-delay: 0.4s; }
+.d3 { animation-delay: 0.8s; }
+
+.timeline-stage {
+  border-radius: 1.15rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(117, 100, 143, 0.18);
+}
+
+.stage-morning { background: rgba(255, 244, 223, 0.9); }
+.stage-afternoon { background: rgba(248, 229, 169, 0.45); }
+.stage-evening { background: rgba(232, 221, 245, 0.75); }
+
+/* ==========================================================================
+   CHAPTER 6: LEAVING MYSURU (SUNSET TO PEACEFUL TWILIGHT)
+   ========================================================================== */
+.chapter-leaving {
+  background: linear-gradient(180deg, #ffe2c4 0%, #f5c3b4 28%, #8f7ba7 68%, #2e2544 100%);
+}
+
+.sunset-journey-card {
+  background: rgba(255, 246, 234, 0.9);
+  border-radius: var(--radius-card);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.sunset-illustration {
+  position: relative;
+}
+
+.journey-track-overlay {
+  position: relative;
+  height: 24px;
+  margin-top: -18px;
+  pointer-events: none;
+}
+
+.travel-dot {
+  position: absolute;
+  left: 14%;
+  font-size: 1.25rem;
+  animation: travelGlide 7s ease-in-out infinite;
+}
+
+.paper-card-twilight {
+  background: rgba(255, 248, 238, 0.94);
+  color: var(--ink);
+  border: 1px solid rgba(255, 244, 223, 0.5);
+  border-radius: var(--radius-card);
+  padding: 1.6rem;
+  box-shadow: 0 16px 38px -10px rgba(24, 18, 40, 0.35);
+}
+
+@media (min-width: 640px) {
+  .paper-card-twilight {
+    padding: 2.25rem;
+  }
+}
+
+.highlight-quote-night {
+  background: rgba(255, 244, 223, 0.95);
+  border-left: 4px solid var(--softyellow);
+  border-radius: 0 1.25rem 1.25rem 0;
+  padding: 1.25rem 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  box-shadow: 0 14px 32px -10px rgba(24, 18, 40, 0.35);
+}
+
+.nav-footer-light-glass {
+  background: rgba(255, 244, 223, 0.92) !important;
+}
+
+/* ==========================================================================
+   CHAPTER 7: WHATSAPP CARE MESSAGES & GLOWING WORDS
+   ========================================================================== */
+.wa-chat-frame {
+  border-radius: 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(117, 100, 143, 0.25);
+  box-shadow: var(--shadow-soft);
+  background: #efeae2;
+}
+
+.wa-chat-header {
+  background: #075e54;
+}
+
+.wa-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.wa-bubble {
+  position: relative;
+  max-width: 92%;
+  background: #ffffff;
+  border-radius: 0.35rem 1.1rem 1.1rem 1.1rem;
+  padding: 0.95rem 1.15rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.chapter-care.is-active .wa-reveal-1 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: bubblePop 0.6s ease 0.2s forwards;
+}
+
+.chapter-care.is-active .wa-reveal-2 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: bubblePop 0.6s ease 0.85s forwards;
+}
+
+.chapter-care.is-active .care-reflection-pause {
+  opacity: 0;
+  animation: softRise 0.75s ease 1.45s forwards;
+}
+
+.glowing-words {
+  color: var(--purple-dark);
+  text-shadow: 0 0 18px rgba(248, 229, 169, 0.95), 0 0 32px rgba(117, 100, 143, 0.32);
+  animation: softGlowPulse 3.2s ease-in-out infinite;
+}
+
+.appreciation-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 252, 245, 0.92);
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  border-radius: 1.15rem;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease;
+}
+
+.appreciation-card:hover {
+  transform: translateY(-3px);
+}
+
+.appreciation-icon {
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+/* Optional Screenshot Gallery Cards */
+.optional-gallery-wrap img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   CHAPTER 8: OLD VS RECENT KOTE & JAN 2ND CALENDAR HOPE
+   ========================================================================== */
+.compare-card {
+  border-radius: 1.35rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+}
+
+.compare-old {
+  background: linear-gradient(145deg, #fff4df 0%, #f8e5a9 65%);
+}
+
+.compare-recent {
+  background: linear-gradient(145deg, #ece9f2 0%, #dceaf7 100%);
+}
+
+.is-old-kote-active .compare-old {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px var(--purple), var(--shadow-soft);
+}
+
+.is-old-kote-active .compare-recent {
+  opacity: 0.62;
+  transform: scale(0.98);
+}
+
+.transformation-banner {
+  background: rgba(255, 250, 240, 0.9);
+  border: 1px dashed var(--purple);
+  border-radius: 1.35rem;
+  padding: 1.35rem;
+}
+
+.calendar-hope-card {
+  background: #fffcf5;
+  border: 2px solid rgba(117, 100, 143, 0.28);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.calendar-top-strip {
+  background: linear-gradient(90deg, var(--purple) 0%, #8d7aa8 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1rem;
+  text-align: center;
+}
+
+.calendar-date-badge {
+  background: var(--lavender);
+  border-radius: 1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(117, 100, 143, 0.2);
+}
+
+/* ==========================================================================
+   CHAPTER 9: SINCERE APOLOGY
+   ========================================================================== */
+.apology-envelope-emblem {
+  animation: gentleBob 4.2s ease-in-out infinite;
+}
+
+.chapter-apology.is-active .apology-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: softRise 0.75s ease forwards;
+}
+
+.chapter-apology.is-active .apology-reveal:nth-child(n+1) { animation-delay: 0.1s; }
+.chapter-apology.is-active .apology-reveal:nth-child(n+4) { animation-delay: 0.35s; }
+.chapter-apology.is-active .apology-reveal:nth-child(n+8) { animation-delay: 0.6s; }
+.chapter-apology.is-active .apology-reveal:nth-child(n+12) { animation-delay: 0.85s; }
+
+.soft-highlight-box {
+  background: rgba(232, 221, 245, 0.65);
+  border: 1px solid rgba(117, 100, 143, 0.25);
+  border-radius: 1.35rem;
+  padding: 1.35rem;
+}
+
+/* ==========================================================================
+   CHAPTER 10: INTERACTIVE PROMISE CARDS
+   ========================================================================== */
+.promise-card {
+  background: rgba(255, 252, 245, 0.94);
+  border: 1px solid rgba(117, 100, 143, 0.22);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.chapter-promises.is-active .promise-card {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: softRise 0.5s ease forwards;
+  animation-delay: calc(var(--stagger, 0) * 75ms);
+}
+
+.promise-card.is-expanded {
+  border-color: var(--purple);
+  background: linear-gradient(180deg, #fffaf0 0%, #f5edfc 100%);
+}
+
+.promise-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 60px;
+}
+
+.promise-icon {
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.promise-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.promise-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--lavender);
+  color: var(--purple-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.promise-card.is-expanded .promise-chevron {
+  transform: rotate(45deg);
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.promise-body {
+  padding: 0 1.2rem 1.2rem 3.35rem;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  animation: softRise 0.3s ease both;
+}
+
+/* ==========================================================================
+   CHAPTER 11: PURE FRIENDSHIP INGREDIENTS
+   ========================================================================== */
+.ingredient-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  background: rgba(255, 252, 245, 0.9);
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  border-radius: 1.25rem;
+  padding: 1.1rem 0.85rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ingredient-tile:hover {
+  transform: translateY(-4px);
+  background: var(--softyellow);
+}
+
+.ingredient-emoji {
+  font-size: 1.75rem;
+}
+
+.special-you-have-me-card {
+  background: linear-gradient(135deg, rgba(232, 221, 245, 0.85), rgba(220, 234, 247, 0.85), rgba(248, 229, 169, 0.65));
+  border: 2px solid rgba(117, 100, 143, 0.28);
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   CHAPTER 12: FRIENDSHIP HUG, CONFETTI & FOOTER
+   ========================================================================== */
+.hug-surprise-card {
+  background: linear-gradient(155deg, #fffaf0 0%, #f4ebfc 55%, #dceaf7 100%);
+  border: 2px solid rgba(117, 100, 143, 0.28);
+  border-radius: 1.75rem;
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.hug-friend-left,
+.hug-friend-right,
+.hug-aura {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.hug-surprise-card.is-hugging .hug-friend-left {
+  transform: translateX(7px);
+}
+
+.hug-surprise-card.is-hugging .hug-friend-right {
+  transform: translateX(-7px);
+}
+
+.hug-surprise-card.is-hugging .hug-aura {
+  transform: scale(1.12);
+}
+
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.9;
+  animation: confettiFall var(--dur, 2.6s) ease-in forwards;
+}
+
+.hug-floating-zone {
+  position: relative;
+  height: 0;
+  overflow: visible;
+}
+
+.hug-float-emoji {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: hugFloatUp 2.2s ease-out forwards;
+}
+
+.hug-reveal-box {
+  animation: softRise 0.6s ease both;
+}
+
+.storybook-footer {
+  background: rgba(255, 250, 240, 0.84);
+  border: 1px solid rgba(117, 100, 143, 0.18);
+}
+
+/* ==========================================================================
+   CHAPTER BOTTOM NAVIGATION BAR
+   ========================================================================== */
+.chapter-nav-footer {
+  margin-top: 2.25rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(117, 100, 143, 0.2);
+  border-radius: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(117, 100, 143, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-prev {
+  background: rgba(232, 221, 245, 0.7);
+  color: var(--ink);
+}
+
+.nav-prev:hover:not(:disabled) {
+  background: var(--lavender);
+  transform: translateX(-2px);
+}
+
+.nav-prev:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.nav-next {
+  background: var(--purple);
+  color: #ffffff;
+  border-color: var(--purple);
+  margin-left: auto;
+}
+
+.nav-next:hover {
+  background: var(--purple-dark);
+  transform: translateX(2px);
+}
+
+.nav-progress-dots {
+  display: none;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+@media (min-width: 768px) {
+  .nav-progress-dots {
+    display: inline-flex;
+  }
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(117, 100, 143, 0.28);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.progress-dot:hover {
+  background: rgba(117, 100, 143, 0.55);
+}
+
+.progress-dot.is-active {
+  width: 20px;
+  background: var(--purple);
+}
+
+/* ==========================================================================
+   FLOATING MUSIC CONTROL
+   ========================================================================== */
+.music-control-wrap {
+  position: fixed;
+  bottom: 1.1rem;
+  right: 1.1rem;
+  z-index: 45;
+}
+
+.music-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem 0.55rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 244, 223, 0.95);
+  border: 1px solid rgba(117, 100, 143, 0.32);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(46, 36, 61, 0.18);
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-toggle-btn:hover {
+  transform: translateY(-2px);
+  background: var(--lavender);
+}
+
+.music-toggle-btn[aria-pressed="true"] {
+  background: var(--softyellow);
+  border-color: var(--purple);
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes floatTwinkle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.22; }
+  50% { transform: translateY(-10px) scale(1.18); opacity: 0.45; }
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes chapterFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes letterUnfold {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes softRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(4px); }
+  45% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-9px); }
+}
+
+@keyframes playfulBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes bubblePop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes burstPop {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -65px)) scale(1.25); }
+}
+
+@keyframes clockRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes travelGlide {
+  0% { left: 14%; transform: translateY(0); }
+  50% { left: 50%; transform: translateY(-12px); }
+  100% { left: 82%; transform: translateY(0); }
+}
+
+@keyframes softGlowPulse {
+  0%, 100% { text-shadow: 0 0 14px rgba(248, 229, 169, 0.8), 0 0 26px rgba(117, 100, 143, 0.22); }
+  50% { text-shadow: 0 0 24px rgba(248, 229, 169, 1), 0 0 42px rgba(117, 100, 143, 0.45); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(340px) rotate(420deg); opacity: 0; }
+}
+
+@keyframes hugFloatUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-90px) scale(1.3); }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .chapter-note.is-active .handwrite-reveal,
+  .chapter-instagram.is-active .ig-bubble,
+  .chapter-care.is-active .wa-reveal-1,
+  .chapter-care.is-active .wa-reveal-2,
+  .chapter-care.is-active .care-reflection-pause,
+  .chapter-apology.is-active .apology-reveal,
+  .chapter-promises.is-active .promise-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

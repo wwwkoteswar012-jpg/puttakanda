@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A handcrafted digital friendship storybook created especially for Shambhavi (Putta Kanda), from Your Kote." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>You Have Me, Too 🫂 — Especially for Shambhavi</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts with graceful local system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN + Design Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lavender: '#E8DDF5',
+            skyblue: '#DCEAF7',
+            cream: '#FFF4DF',
+            softyellow: '#F8E5A9',
+            purpleaccent: '#75648F',
+            ink: '#2E243D',
+            inksoft: '#4B3E60',
+            espresso: '#3B261D',
+            coffee: '#6B4423',
+          },
+          fontFamily: {
+            hand: ['Caveat', 'Segoe Print', 'Bradley Hand', 'cursive'],
+            display: ['Playfair Display', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Poppins', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lightweight Lucide Icons (gracefully optional if offline) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+  <!-- Custom Storybook Styles & Offline Layout Fallback -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans text-ink antialiased selection:bg-softyellow selection:text-ink">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main-story" class="skip-link">Skip to storybook content</a>
+
+  <!-- Ambient Floating Background Sparkles (CSS-only, respects reduced-motion) -->
+  <div class="ambient-sky" aria-hidden="true">
+    <span class="ambient-star star-1">✦</span>
+    <span class="ambient-star star-2">✧</span>
+    <span class="ambient-star star-3">✦</span>
+    <span class="ambient-star star-4">✧</span>
+    <span class="ambient-star star-5">✦</span>
+    <span class="ambient-star star-6">✧</span>
+  </div>
+
+  <!-- Main Chapter Viewport -->
+  <main id="main-story" class="storybook-main" tabindex="-1">
+
+    <!-- ===================================================================
+         CHAPTER 1 — WELCOME SCREEN
+         =================================================================== -->
+    <section
+      id="chapter-1"
+      class="chapter-section chapter-welcome is-active"
+      data-chapter="1"
+      data-title="Welcome, Putta Kanda."
+      aria-labelledby="ch1-heading"
+    >
+      <div class="chapter-container max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <div class="welcome-stage text-center">
+          <p class="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+            <span aria-hidden="true">✨</span>
+            <span>Especially for Shambhavi</span>
+            <span aria-hidden="true">✨</span>
+          </p>
+
+          <h1 id="ch1-heading" class="font-display text-3xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
+            Hey, Putta Kanda! 🫂
+          </h1>
+
+          <!-- Animated Center Envelope -->
+          <div class="envelope-wrapper mx-auto my-6" id="welcome-envelope-wrapper">
+            <button
+              type="button"
+              id="welcome-envelope-btn"
+              class="envelope-interactive focus-ring"
+              aria-expanded="false"
+              aria-controls="welcome-letter-reveal"
+              aria-label="Tap to open the welcome envelope from Your Kote"
+            >
+              <div class="envelope-scene" aria-hidden="true">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter-peek">
+                  <span class="font-hand text-xl text-purpleaccent">For Putta Kanda 💌</span>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">
+                  <span>🫂</span>
+                </div>
+              </div>
+              <span id="envelope-tap-hint" class="envelope-hint-pill">
+                Tap the envelope to open 💌
+              </span>
+            </button>
+          </div>
+
+          <!-- Smoothly Revealed Welcome Message -->
+          <div
+            id="welcome-letter-reveal"
+            class="welcome-message-card paper-card text-left sm:text-center mx-auto max-w-2xl mt-6 is-collapsed"
+            aria-hidden="true"
+          >
+            <div class="welcome-letter-inner space-y-4 text-base sm:text-lg leading-relaxed text-ink">
+              <p>
+                Some feelings are difficult to express through ordinary messages, so your Kote has created something special for you.
+              </p>
+              <p>
+                It's about our beautiful memories, your genuine care, my mistakes and the beautiful friendship we share.
+              </p>
+              <p>
+                I may not always express myself properly, but today, I want to tell you everything that has been on my mind.
+              </p>
+              <p class="font-hand text-2xl sm:text-3xl text-purpleaccent">
+                Take a little time to read this, ra.
+              </p>
+              <p class="font-medium">
+                Every word comes from my heart.
+              </p>
+
+              <div class="pt-4">
+                <button
+                  type="button"
+                  id="welcome-open-msg-btn"
+                  class="cta-primary-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium text-base sm:text-lg shadow-md focus-ring"
+                  data-go-chapter="2"
+                >
+                  <span>Open My Message 💌</span>
+                </button>
+              </div>
+
+              <div class="pt-4 border-t border-purpleaccent/15 text-center sm:text-right">
+                <p class="font-hand text-2xl text-inksoft leading-snug">
+                  With care,<br />
+                  <span class="text-3xl text-purpleaccent font-bold">Your Kote.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Chapter Navigation Bar -->
+        <nav class="chapter-nav-footer" aria-label="Chapter 1 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" disabled aria-disabled="true">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="2">
+            <span>Open My Message 💌</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 2 — WHY I CREATED THIS WEBSITE
+         =================================================================== -->
+    <section
+      id="chapter-2"
+      class="chapter-section chapter-note hidden"
+      data-chapter="2"
+      data-title="Why I Created This."
+      aria-labelledby="ch2-heading"
+    >
+      <div class="chapter-container max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <article class="letter-paper-card relative">
+          <img
+            src="assets/illustrations/flowers-corner.svg"
+            alt="Decorative lavender and soft yellow wildflower illustration"
+            class="letter-flower-corner"
+          />
+
+          <div class="text-center mb-6 relative z-10">
+            <span class="inline-block text-2xl mb-2" aria-hidden="true">✨🌸✨</span>
+            <h2 id="ch2-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+              A Little Note From Your Kote 🫂
+            </h2>
+          </div>
+
+          <div class="handwritten-letter-body space-y-4 text-ink relative z-10">
+            <p class="handwrite-reveal font-hand text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+            <p class="handwrite-reveal">
+              I created this website because there are so many things I want to tell you, but sometimes I struggle to express them properly.
+            </p>
+            <p class="handwrite-reveal">
+              I want to thank you for your care, your patience, your support and the way you try to make me feel better whenever I'm feeling low.
+            </p>
+            <p class="handwrite-reveal">
+              From our first conversations to the beautiful time we spent together, every little memory holds a special place in my heart.
+            </p>
+            <p class="handwrite-reveal">
+              But somewhere along the way, I started changing. My overthinking, frustration and unnecessary expectations affected the beautiful friendship we share.
+            </p>
+            <p class="handwrite-reveal">
+              I know I've made mistakes, and I'm genuinely sorry for them.
+            </p>
+            <p class="handwrite-reveal">
+              This website is not just an apology. It's a small effort to appreciate you, remember our beautiful moments and express how much I value our pure friendship.
+            </p>
+            <p class="handwrite-reveal font-medium text-ink">
+              Because having a friend like you is something I never want to take for granted.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-purpleaccent/20 flex items-center justify-between flex-wrap gap-4 relative z-10">
+            <img
+              src="assets/illustrations/friendship-stars.svg"
+              alt="Decorative stars and friendship illustration"
+              class="h-10 w-auto opacity-85"
+            />
+            <p class="font-hand text-3xl sm:text-4xl font-bold text-purpleaccent ml-auto">
+              Your Kote.
+            </p>
+          </div>
+        </article>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 2 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="1">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="3">
+            <span>Let's Revisit Our Memories</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 3 — MYSURU: WHERE OUR BEAUTIFUL FRIENDSHIP BEGAN
+         =================================================================== -->
+    <section
+      id="chapter-3"
+      class="chapter-section chapter-mysuru hidden"
+      data-chapter="3"
+      data-title="Our Mysuru Memories."
+      aria-labelledby="ch3-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <!-- Mysuru Illustrated Header Banner -->
+        <div class="mysuru-hero-card relative overflow-hidden">
+          <img
+            src="assets/illustrations/mysuru-skyline.svg"
+            alt="Warm decorative Mysuru-inspired heritage arches silhouette"
+            class="mysuru-skyline-bg"
+          />
+          <div class="relative z-10 text-center max-w-2xl mx-auto">
+            <span class="warm-pill inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs sm:text-sm font-medium mb-3">
+              ☕ Where It All Began
+            </span>
+            <h2 id="ch3-heading" class="font-display text-2xl sm:text-4xl font-bold text-espresso leading-snug">
+              A Trip, A Cup of Coffee and A Beautiful Friendship
+            </h2>
+          </div>
+        </div>
+
+        <!-- Four Interactive Animated Memory Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 my-6" role="list" aria-label="Mysuru memories">
+          <!-- Card 1: Coffee -->
+          <button
+            type="button"
+            class="memory-card coffee-card text-left focus-ring"
+            role="listitem"
+            data-memory-card
+            aria-pressed="false"
+          >
+            <div class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 120 90" class="w-24 h-20" role="img" aria-label="Two coffee cups with rising steam">
+                <g class="steam-group">
+                  <path d="M35 28 Q31 20 36 13 Q40 7 36 2" fill="none" stroke="#8B5E3C" stroke-width="2.2" stroke-linecap="round" class="steam-line steam-1" />
+                  <path d="M46 27 Q50 19 45 12 Q41 6 45 2" fill="none" stroke="#8B5E3C" stroke-width="2.2" stroke-linecap="round" class="steam-line steam-2" />
+                  <path d="M74 28 Q70 20 75 13 Q79 7 75 2" fill="none" stroke="#8B5E3C" stroke-width="2.2" stroke-linecap="round" class="steam-line steam-1" />
+                  <path d="M85 27 Q89 19 84 12 Q80 6 84 2" fill="none" stroke="#8B5E3C" stroke-width="2.2" stroke-linecap="round" class="steam-line steam-2" />
+                </g>
+                <!-- Left Cup -->
+                <path d="M24 34 H56 L53 64 C52 70 46 73 40 73 C34 73 28 70 27 64 Z" fill="#FFF4DF" stroke="#5C3D2E" stroke-width="2.4" />
+                <path d="M55 40 C63 40 63 54 54 54" fill="none" stroke="#5C3D2E" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="40" cy="34" rx="16" ry="4" fill="#6B4423" />
+                <!-- Right Cup -->
+                <path d="M64 34 H96 L93 64 C92 70 86 73 80 73 C74 73 68 70 67 64 Z" fill="#F8E5A9" stroke="#5C3D2E" stroke-width="2.4" />
+                <path d="M95 40 C103 40 103 54 94 54" fill="none" stroke="#5C3D2E" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="80" cy="34" rx="16" ry="4" fill="#6B4423" />
+                <ellipse cx="60" cy="77" rx="44" ry="5" fill="#D8B894" opacity="0.55" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-espresso">Our Coffee Time ☕</h3>
+              <p class="text-sm sm:text-base text-espresso/85 mt-1">A simple cup of coffee and beautiful company.</p>
+            </div>
+          </button>
+
+          <!-- Card 2: Pav Bhaji -->
+          <button
+            type="button"
+            class="memory-card coffee-card text-left focus-ring"
+            role="listitem"
+            data-memory-card
+            aria-pressed="false"
+          >
+            <div class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 120 90" class="w-24 h-20" role="img" aria-label="Illustrated plate of pav bhaji">
+                <ellipse cx="60" cy="62" rx="46" ry="18" fill="#FFF4DF" stroke="#5C3D2E" stroke-width="2.4" />
+                <ellipse cx="60" cy="60" rx="39" ry="13" fill="#F5E1C8" />
+                <!-- Bhaji bowl -->
+                <circle cx="44" cy="56" r="14" fill="#D96B27" stroke="#5C3D2E" stroke-width="2" />
+                <circle cx="42" cy="54" r="8" fill="#E87D35" />
+                <rect x="39" y="51" width="7" height="6" rx="1.5" fill="#F8E5A9" />
+                <!-- Toasted Pav buns -->
+                <rect x="61" y="42" width="18" height="15" rx="4" fill="#E2A86B" stroke="#5C3D2E" stroke-width="2" />
+                <rect x="75" y="47" width="18" height="15" rx="4" fill="#D89858" stroke="#5C3D2E" stroke-width="2" />
+                <!-- Garnish -->
+                <circle cx="50" cy="49" r="2" fill="#FFF4DF" />
+                <circle cx="47" cy="61" r="1.5" fill="#6F9A58" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-espresso">The Pav Bhaji Moment</h3>
+              <p class="text-sm sm:text-base text-espresso/85 mt-1">Do you remember how I held it?</p>
+            </div>
+          </button>
+
+          <!-- Card 3: Badam Milk -->
+          <button
+            type="button"
+            class="memory-card coffee-card text-left focus-ring"
+            role="listitem"
+            data-memory-card
+            aria-pressed="false"
+          >
+            <div class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 120 90" class="w-24 h-20" role="img" aria-label="Illustrated glass of badam milk">
+                <ellipse cx="60" cy="76" rx="26" ry="5" fill="#D8B894" opacity="0.55" />
+                <path d="M40 22 H80 L74 72 C73 75 68 77 60 77 C52 77 47 75 46 72 Z" fill="#FFF9EC" stroke="#5C3D2E" stroke-width="2.4" />
+                <path d="M43 32 H77 L72 69 C71 71 67 73 60 73 C53 73 49 71 48 69 Z" fill="#F8E5A9" />
+                <ellipse cx="60" cy="32" rx="17" ry="4" fill="#FBECC0" stroke="#D1A954" stroke-width="1.2" />
+                <!-- Almond slivers & saffron -->
+                <ellipse cx="55" cy="31" rx="3.2" ry="1.5" fill="#8B5E3C" transform="rotate(-18 55 31)" />
+                <ellipse cx="65" cy="32" rx="3.2" ry="1.5" fill="#8B5E3C" transform="rotate(20 65 32)" />
+                <path d="M58 30 L62 33" stroke="#D9532F" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M70 16 L71.5 20 L75 21.5 L71.5 23 L70 27 L68.5 23 L65 21.5 L68.5 20 Z" fill="#F8E5A9" stroke="#6B4423" stroke-width="1" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-espresso">Our Badam Milk</h3>
+              <p class="text-sm sm:text-base text-espresso/85 mt-1">Little moments worth remembering.</p>
+            </div>
+          </button>
+
+          <!-- Card 4: Roaming Around Mysuru -->
+          <button
+            type="button"
+            class="memory-card coffee-card text-left focus-ring"
+            role="listitem"
+            data-memory-card
+            aria-pressed="false"
+          >
+            <div class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 120 90" class="w-24 h-20" role="img" aria-label="Roaming around Mysuru city illustration">
+                <circle cx="90" cy="24" r="10" fill="#F8E5A9" />
+                <path d="M18 60 L18 44 Q30 30 42 44 L42 60 Z" fill="#DFC3A2" stroke="#5C3D2E" stroke-width="1.8" />
+                <path d="M48 60 L48 38 Q62 20 76 38 L76 60 Z" fill="#EBD3B4" stroke="#5C3D2E" stroke-width="1.8" />
+                <path d="M80 60 L80 46 Q92 34 104 46 L104 60 Z" fill="#DFC3A2" stroke="#5C3D2E" stroke-width="1.8" />
+                <path d="M12 72 Q42 60 64 70 T108 66" fill="none" stroke="#6B4423" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round" />
+                <circle cx="34" cy="66" r="3.5" fill="#6B4423" />
+                <circle cx="88" cy="68" r="3.5" fill="#D96B27" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-espresso">Roaming Around Mysuru</h3>
+              <p class="text-sm sm:text-base text-espresso/85 mt-1">Exploring the city together.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Story Reflection Card -->
+        <article class="warm-story-card space-y-4 text-espresso">
+          <p>Putta Kanda, do you remember our Mysuru trip?</p>
+          <p>
+            The coffee we had, the way I held the pav bhaji, the badam milk we drank and how we roamed around the city together.
+          </p>
+          <p>
+            Those little moments may seem ordinary, but they are really special to me.
+          </p>
+          <p>
+            I enjoyed your company so much. Everything felt natural, comfortable and happy. I wish I could experience those moments once again.
+          </p>
+          <p class="font-medium">Do you know what I regretted after that trip?</p>
+          <p>
+            I didn't ask for your Instagram ID when we were in Mysuru. I felt really bad afterwards and kept thinking that I should have asked you when I had the opportunity.
+          </p>
+          <p>But luckily, after a few days, I finally got your Instagram ID.</p>
+          <p>And that's when our beautiful conversations began.</p>
+          <p>
+            Looking back, I never imagined that one Mysuru trip would give me so many beautiful memories and such a wonderful friend.
+          </p>
+          <p>We may not have photos of those moments, but I still remember them with a smile.</p>
+          <p class="font-hand text-2xl sm:text-3xl text-coffee font-semibold">
+            Thank you for making those simple moments so special, Putta Kanda. 🫂
+          </p>
+        </article>
+
+        <!-- Highlight Quote -->
+        <blockquote class="highlight-quote-warm my-6">
+          “We didn't capture those moments in photographs, but I captured them in my memories.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 3 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="2">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="4">
+            <span>Finally, I Got Your Instagram ID!</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 4 — OUR FUNNY TALKS, FLIRTING AND ENDLESS LAUGHTER
+         =================================================================== -->
+    <section
+      id="chapter-4"
+      class="chapter-section chapter-instagram hidden"
+      data-chapter="4"
+      data-title="Instagram and Playful Flirting."
+      aria-labelledby="ch4-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <div class="floating-laugh-row" aria-hidden="true">
+            <span class="emoji-float e1">😄</span>
+            <span class="emoji-float e2">😂</span>
+            <span class="emoji-float e3">🤭</span>
+            <span class="emoji-float e4">😜</span>
+          </div>
+          <h2 id="ch4-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            From Instagram Messages to Endless Laughter 😄
+          </h2>
+        </div>
+
+        <!-- Strongest Visual Emphasis: Playful Flirting Centerpiece -->
+        <div class="flirting-spotlight-card relative overflow-hidden mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <span class="spotlight-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              ✨ Special Chapter Highlight
+            </span>
+            <span class="text-2xl sm:text-3xl bouncing-emoji" aria-hidden="true">🤭😜😂</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-3">
+            Our Playful Flirting 🤭
+          </h3>
+          <p class="text-base sm:text-lg text-ink leading-relaxed mb-2">
+            How can I forget those funny flirting moments, teasing you and enjoying your reactions?
+          </p>
+          <p class="text-base sm:text-lg font-medium text-purpleaccent mb-5">
+            More teasing. More laughter. More silly conversations. Less overthinking.
+          </p>
+          <button
+            type="button"
+            id="mischievous-kote-btn"
+            class="bouncing-text-badge inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-hand text-2xl font-bold focus-ring"
+          >
+            <span>Bring back the old mischievous Kote! 😜</span>
+          </button>
+          <div id="flirting-burst-zone" class="burst-zone" aria-hidden="true"></div>
+        </div>
+
+        <!-- Instagram-Style Conversation Interface (Reflections only — zero fictional messages from Shambhavi) -->
+        <div class="ig-chat-frame mx-auto max-w-xl mb-8" aria-label="Instagram memories showcase">
+          <div class="ig-chat-header flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+              <div class="ig-avatar" aria-hidden="true">PK</div>
+              <div>
+                <p class="font-semibold text-sm text-ink">Putta Kanda 🫂</p>
+                <p class="text-xs text-inksoft">Where our funny talks began</p>
+              </div>
+            </div>
+            <span class="text-lg" aria-hidden="true">💬</span>
+          </div>
+
+          <div class="ig-chat-body space-y-3 p-4">
+            <div class="ig-reflection-note text-center text-xs text-inksoft mb-2">
+              My favourite memories from when our Instagram chats started
+            </div>
+            <div class="ig-bubble ig-bubble-outgoing ig-bubble-anim-1">
+              Finally got your Instagram ID a few days after returning from Mysuru — I was genuinely so happy! 😊
+            </div>
+            <div class="ig-bubble ig-bubble-outgoing ig-bubble-anim-2">
+              Funny talks, silly jokes, teasing each other &amp; playful flirting that turned ordinary days into endless laughter 😂🤭
+            </div>
+            <div class="ig-bubble ig-bubble-outgoing ig-bubble-anim-3">
+              No overthinking, no frustration — just pure friendship &amp; mischievous Kote vibes 😜🫂
+            </div>
+          </div>
+
+          <!-- Optional Screenshots Container (Gracefully hidden if no screenshots added) -->
+          <div id="instagram-screenshots-wrapper" class="optional-gallery-wrap hidden p-4 pt-0">
+            <p class="text-xs font-medium text-purpleaccent mb-2">Saved Conversation Memories</p>
+            <div id="instagram-screenshots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Four Animated Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+          <div class="vibe-card text-center">
+            <span class="vibe-emoji" aria-hidden="true">😂</span>
+            <h3 class="font-display font-semibold text-sm sm:text-base text-ink">Endless Laughter 😂</h3>
+          </div>
+          <div class="vibe-card text-center">
+            <span class="vibe-emoji" aria-hidden="true">😜</span>
+            <h3 class="font-display font-semibold text-sm sm:text-base text-ink">Playful Teasing 😜</h3>
+          </div>
+          <div class="vibe-card text-center">
+            <span class="vibe-emoji" aria-hidden="true">🤭</span>
+            <h3 class="font-display font-semibold text-sm sm:text-base text-ink">Funny Flirting 🤭</h3>
+          </div>
+          <div class="vibe-card text-center">
+            <span class="vibe-emoji" aria-hidden="true">🫂</span>
+            <h3 class="font-display font-semibold text-sm sm:text-base text-ink">Pure Friendship 🫂</h3>
+          </div>
+        </div>
+
+        <!-- Complete Personal Reflection -->
+        <article class="paper-card space-y-4 text-ink">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>
+            After returning from Mysuru, I kept regretting that I hadn't asked for your Instagram ID. But after a few days, when I finally got it, I was genuinely happy.
+          </p>
+          <p>And that's when our beautiful conversations began.</p>
+          <p>
+            Do you remember our funny talks, silly jokes, endless laughter, teasing each other and, most importantly, our playful flirting? 🤭
+          </p>
+          <p>Honestly, our flirting was one of my favourite parts of our conversations.</p>
+          <p>
+            Those funny flirting lines, teasing you just to see your reaction and turning ordinary conversations into something entertaining — I really enjoyed all of it.
+          </p>
+          <p>
+            I miss how freely we used to talk, how silly we could be and how comfortably we could tease each other without taking everything seriously.
+          </p>
+          <p>
+            Our playful flirting made our conversations even more fun. It was part of the comfortable bond we shared as friends.
+          </p>
+          <p>
+            There was no overthinking, no frustration and no unnecessary expectations. Just funny talks, playful flirting, laughter and a beautiful friendship.
+          </p>
+          <p>
+            I miss being that funny, cheerful and mischievous Kote who used to tease you and flirt with you just for fun.
+          </p>
+          <p>I really want to bring back that version of myself, Putta Kanda.</p>
+          <p class="font-medium">
+            Because our friendship deserves more laughter, more funny conversations, more playful teasing and fewer worries. 🫂
+          </p>
+        </article>
+
+        <blockquote class="highlight-quote my-6">
+          “I don't just miss our conversations. I miss the cheerful version of myself that came out whenever we talked.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 4 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="3">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="5">
+            <span>More Beautiful Memories</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 5 — MYSURU: A DAY I WISH NEVER ENDED
+         =================================================================== -->
+    <section
+      id="chapter-5"
+      class="chapter-section chapter-day hidden"
+      data-chapter="5"
+      data-title="A Beautiful Day Together."
+      aria-labelledby="ch5-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch5-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            The Happiness of Spending Time With You 🫂
+          </h2>
+        </div>
+
+        <!-- Animated Clock + Morning-Afternoon-Evening Timeline -->
+        <div class="day-timeline-panel paper-card mb-8">
+          <div class="flex flex-col md:flex-row items-center gap-6 justify-between mb-6">
+            <!-- Slowly Moving Clock SVG -->
+            <div class="clock-box flex items-center gap-4">
+              <svg viewBox="0 0 100 100" class="w-20 h-20 shrink-0" role="img" aria-label="Slowly moving clock showing how quickly the day passed">
+                <circle cx="50" cy="50" r="44" fill="#FFF4DF" stroke="#75648F" stroke-width="3" />
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#E8DDF5" stroke-width="2" />
+                <circle cx="50" cy="14" r="2" fill="#75648F" />
+                <circle cx="86" cy="50" r="2" fill="#75648F" />
+                <circle cx="50" cy="86" r="2" fill="#75648F" />
+                <circle cx="14" cy="50" r="2" fill="#75648F" />
+                <line x1="50" y1="50" x2="50" y2="28" stroke="#75648F" stroke-width="3.2" stroke-linecap="round" class="clock-hour-hand" />
+                <line x1="50" y1="50" x2="68" y2="38" stroke="#4B3E60" stroke-width="2.2" stroke-linecap="round" class="clock-minute-hand" />
+                <circle cx="50" cy="50" r="3.5" fill="#F8E5A9" stroke="#75648F" stroke-width="2" />
+              </svg>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-ink">One Day. Countless Memories.</h3>
+                <p class="text-sm sm:text-base text-inksoft">Time passed so quickly, but the happiness stayed with me.</p>
+              </div>
+            </div>
+
+            <div class="floating-day-icons flex gap-3 text-2xl" aria-hidden="true">
+              <span class="day-icon-bob d1">💬</span>
+              <span class="day-icon-bob d2">😄</span>
+              <span class="day-icon-bob d3">🚶</span>
+            </div>
+          </div>
+
+          <!-- Morning -> Afternoon -> Evening Timeline -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="timeline-stage stage-morning">
+              <svg viewBox="0 0 80 54" class="w-16 h-11 mb-2" role="img" aria-label="Morning sunrise illustration">
+                <path d="M8 42 H72" stroke="#75648F" stroke-width="2" stroke-linecap="round" />
+                <path d="M22 42 A18 18 0 0 1 58 42" fill="#F8E5A9" stroke="#D19A45" stroke-width="2" />
+                <path d="M40 12 V18 M20 20 L25 25 M60 20 L55 25" stroke="#D19A45" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <p class="font-hand text-2xl text-purpleaccent font-semibold">Morning</p>
+              <p class="text-sm text-inksoft">Genuinely happy to finally meet you in Mysuru</p>
+            </div>
+
+            <div class="timeline-stage stage-afternoon">
+              <svg viewBox="0 0 80 54" class="w-16 h-11 mb-2" role="img" aria-label="Afternoon bright sun illustration">
+                <circle cx="40" cy="27" r="12" fill="#F8E5A9" stroke="#D19A45" stroke-width="2" />
+                <path d="M40 7 V11 M40 43 V47 M20 27 H24 M56 27 H60 M26 13 L29 16 M51 38 L54 41 M54 13 L51 16 M29 38 L26 41" stroke="#D19A45" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <p class="font-hand text-2xl text-purpleaccent font-semibold">Afternoon</p>
+              <p class="text-sm text-inksoft">Talking, laughing &amp; roaming around together</p>
+            </div>
+
+            <div class="timeline-stage stage-evening">
+              <svg viewBox="0 0 80 54" class="w-16 h-11 mb-2" role="img" aria-label="Evening warm sunset illustration">
+                <path d="M8 42 H72" stroke="#75648F" stroke-width="2" stroke-linecap="round" />
+                <path d="M24 42 A16 16 0 0 1 56 42" fill="#F3B89C" stroke="#75648F" stroke-width="2" />
+                <circle cx="62" cy="16" r="2.2" fill="#75648F" />
+                <circle cx="18" cy="18" r="1.8" fill="#75648F" />
+              </svg>
+              <p class="font-hand text-2xl text-purpleaccent font-semibold">Evening</p>
+              <p class="text-sm text-inksoft">Wishing I could slow down time just a little</p>
+            </div>
+          </div>
+        </div>
+
+        <article class="paper-card space-y-4 text-ink">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>When I came to Mysuru to meet you, I was genuinely so happy.</p>
+          <p>
+            After all those conversations, funny talks, teasing and playful flirting, spending time with you in person felt really special.
+          </p>
+          <p>I enjoyed spending the entire day with you. It was so awesome.</p>
+          <p>
+            Talking, laughing, roaming around and simply enjoying your company made that day beautiful.
+          </p>
+          <p>
+            For a while, I forgot my worries, stress and overthinking. I was just enjoying the present moment.
+          </p>
+          <p>I felt like the old Kote again — cheerful, relaxed and happy.</p>
+          <p>
+            I wish I could have slowed down time that day because I didn't want those beautiful moments to end.
+          </p>
+          <p>
+            Sometimes, you don't need extraordinary plans to have a wonderful day. Spending time with someone whose company you genuinely enjoy is enough.
+          </p>
+          <p>Thank you for spending your valuable time with me, Putta Kanda.</p>
+          <p class="font-medium">
+            That day in Mysuru will always remain one of my favourite memories of our friendship.
+          </p>
+        </article>
+
+        <blockquote class="highlight-quote my-6">
+          “If I could relive one day, I would happily choose that beautiful day in Mysuru with you.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 5 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="4">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="6">
+            <span>But Then, It Was Time to Leave...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 6 — LEAVING MYSURU
+         =================================================================== -->
+    <section
+      id="chapter-6"
+      class="chapter-section chapter-leaving hidden"
+      data-chapter="6"
+      data-title="Leaving Mysuru."
+      aria-labelledby="ch6-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch6-heading" class="font-display text-2xl sm:text-4xl font-bold text-espresso">
+            I Wish I Could Have Stayed a Little Longer
+          </h2>
+        </div>
+
+        <!-- Sunset & Mysuru -> Bangalore Journey Animation -->
+        <div class="sunset-journey-card mb-8">
+          <div class="sunset-illustration mb-4">
+            <svg viewBox="0 0 600 130" class="w-full h-auto max-h-36" role="img" aria-label="Sunset transitioning to twilight stars with a travel route from Mysuru to Bangalore">
+              <defs>
+                <linearGradient id="skyJourney" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFE0B8" />
+                  <stop offset="50%" stop-color="#F6B89E" />
+                  <stop offset="100%" stop-color="#5B4D7A" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="130" rx="18" fill="url(#skyJourney)" />
+              <!-- Setting Sun -->
+              <circle cx="115" cy="72" r="24" fill="#FFF4DF" opacity="0.9" />
+              <circle cx="115" cy="72" r="32" fill="#F8E5A9" opacity="0.35" />
+              <!-- Twilight Stars -->
+              <circle cx="445" cy="30" r="2.3" fill="#FFF4DF" />
+              <circle cx="490" cy="46" r="1.8" fill="#FFF4DF" />
+              <circle cx="535" cy="25" r="2.5" fill="#F8E5A9" />
+              <circle cx="565" cy="48" r="1.8" fill="#FFF4DF" />
+              <path d="M518 38 A10 10 0 1 0 530 50 A8 8 0 1 1 518 38 Z" fill="#FFF4DF" />
+
+              <!-- Dotted Travel Path -->
+              <path d="M88 94 Q300 54 512 94" fill="none" stroke="#FFF4DF" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
+
+              <!-- Mysuru & Bangalore Pins -->
+              <circle cx="88" cy="94" r="7" fill="#FFF4DF" stroke="#6B4423" stroke-width="2.5" />
+              <text x="88" y="117" text-anchor="middle" fill="#3B261D" font-size="12" font-weight="600" font-family="Poppins, sans-serif">Mysuru</text>
+
+              <circle cx="512" cy="94" r="7" fill="#F8E5A9" stroke="#2E243D" stroke-width="2.5" />
+              <text x="512" y="117" text-anchor="middle" fill="#FFF4DF" font-size="12" font-weight="600" font-family="Poppins, sans-serif">Bangalore</text>
+            </svg>
+            <!-- Animated CSS Travel Indicator Along Path -->
+            <div class="journey-track-overlay" aria-hidden="true">
+              <span class="travel-dot">🚌</span>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-espresso mb-1">
+              Leaving With Beautiful Memories
+            </h3>
+            <p class="text-sm sm:text-base text-inksoft">
+              Some goodbyes feel difficult because the moments before them were so beautiful.
+            </p>
+          </div>
+        </div>
+
+        <article class="paper-card-twilight space-y-4">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>Do you know what the hardest part of that beautiful day was?</p>
+          <p class="font-medium text-lg">Leaving Mysuru.</p>
+          <p>
+            I came to Mysuru with so much excitement and happiness because I was going to meet you. But when it was time to leave, I felt really sad.
+          </p>
+          <p>
+            After spending the entire day with you, laughing, talking and enjoying every little moment, I didn't want the day to end.
+          </p>
+          <p>
+            I wished I could stay a little longer, talk a little more, tease you a little more and share a few more laughs with you.
+          </p>
+          <p>
+            While returning to Bangalore, I kept remembering the beautiful time we spent together.
+          </p>
+          <p>
+            The same journey that brought me so much excitement while coming to Mysuru felt completely different while returning.
+          </p>
+          <p>
+            It wasn't just Mysuru that I was missing. I was missing your company, our conversations, our funny moments and the happiness I felt that day.
+          </p>
+          <p>I realised how much I genuinely enjoy spending time with you.</p>
+          <p>
+            I hope we get to spend many more beautiful days together, without worries, frustration or unnecessary expectations.
+          </p>
+          <p class="font-medium">Just two good friends enjoying each other's company. 🫂</p>
+        </article>
+
+        <blockquote class="highlight-quote-night my-6">
+          “I came to Mysuru with excitement, spent the day with happiness and returned with beautiful memories and the feeling of missing your company.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer nav-footer-light-glass" aria-label="Chapter 6 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="5">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="7">
+            <span>When I Was Low, You Were There...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 7 — YOUR CARE WHEN I NEEDED IT THE MOST
+         =================================================================== -->
+    <section
+      id="chapter-7"
+      class="chapter-section chapter-care hidden"
+      data-chapter="7"
+      data-title="Your Care and Messages."
+      aria-labelledby="ch7-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch7-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            Three Words I'll Never Forget — “You Have Me” 🫂
+          </h2>
+        </div>
+
+        <!-- Realistic WhatsApp-Style Conversation Card (Exact Verbatim Messages, No Timestamps/Receipts) -->
+        <div class="wa-chat-frame mx-auto max-w-xl mb-8" role="region" aria-label="Original messages from Putta Kanda">
+          <div class="wa-chat-header flex items-center gap-3 px-4 py-3">
+            <div class="wa-avatar" aria-hidden="true">🫂</div>
+            <div>
+              <p class="font-semibold text-base text-white leading-tight">Putta Kanda 🫂</p>
+            </div>
+          </div>
+
+          <div class="wa-chat-body p-4 sm:p-5 space-y-4">
+            <!-- Original Message 1: Exact Verbatim -->
+            <div class="wa-bubble wa-incoming wa-reveal-1">
+              <p class="text-sm sm:text-base leading-relaxed text-ink">
+                Kote ra stop thinking negative okay something good will definitely happen and also stop frustrating for everything ra 🫂 everything will be alright if you feel sad you can share with me but don't get frustrated for everything
+              </p>
+            </div>
+
+            <!-- Original Message 2: Exact Verbatim -->
+            <div class="wa-bubble wa-incoming wa-reveal-2">
+              <p class="text-sm sm:text-base leading-relaxed text-ink">
+                You have me please don't overthink don't get frustrated you were soo chilling and you are taking things so lightly before but what happen now you are getting soo serious about everything and also you are not so active like before
+              </p>
+            </div>
+          </div>
+
+          <!-- Optional Care Screenshot Gallery (Hidden gracefully if empty) -->
+          <div id="care-screenshots-wrapper" class="optional-gallery-wrap hidden p-4 bg-cream/90">
+            <p class="text-xs font-medium text-purpleaccent mb-2">Saved Message Memories</p>
+            <div id="care-screenshots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Glowing "You have me." Centerpiece -->
+        <div class="you-have-me-glow text-center py-6 px-4 my-6">
+          <h3 class="font-display text-4xl sm:text-5xl font-bold glowing-words mb-2">
+            “You have me.”
+          </h3>
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent">
+            Three simple words. So much comfort.
+          </p>
+        </div>
+
+        <!-- Emotional Pause Reveal Reflection -->
+        <article class="paper-card space-y-4 text-ink mb-8 care-reflection-pause">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>Do you remember sending me these messages?</p>
+          <p>
+            When I was feeling low, struggling with negative thoughts and getting frustrated over everything, you noticed the changes in me.
+          </p>
+          <p>You noticed that I wasn't as cheerful, active or relaxed as I used to be.</p>
+          <p>
+            You didn't just ask me what happened. You tried to comfort me, encouraged me to think positively and reminded me that I could share my feelings with you.
+          </p>
+          <p>
+            And when you said, “You have me,” those three words gave me so much comfort.
+          </p>
+          <p>Knowing that someone genuinely cares about how I'm feeling means a lot to me.</p>
+          <p>
+            You reminded me of the old Kote — the one who used to laugh, tease you, flirt playfully and take things lightly.
+          </p>
+          <p>Even when I wasn't being myself, you wanted me to be happy again.</p>
+          <p>That's something I truly appreciate about you.</p>
+          <p>Thank you for noticing my sadness.</p>
+          <p>Thank you for listening to me.</p>
+          <p>Thank you for trying to understand me.</p>
+          <p>Thank you for being patient with me.</p>
+          <p>And most importantly, thank you for reminding me that I have a wonderful friend like you.</p>
+          <p class="font-medium">
+            Your care and concern mean more to me than I have ever properly expressed, Putta Kanda. 🫂
+          </p>
+        </article>
+
+        <!-- Six Animated Appreciation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-8">
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">👀</span>
+            <p class="font-display font-semibold text-ink">You Notice Me.</p>
+          </div>
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">🫂</span>
+            <p class="font-display font-semibold text-ink">You Comfort Me.</p>
+          </div>
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">💛</span>
+            <p class="font-display font-semibold text-ink">You Understand Me.</p>
+          </div>
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">🌟</span>
+            <p class="font-display font-semibold text-ink">You Believe in Me.</p>
+          </div>
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">✨</span>
+            <p class="font-display font-semibold text-ink">You Remind Me Who I Am.</p>
+          </div>
+          <div class="appreciation-card">
+            <span class="appreciation-icon" aria-hidden="true">🌻</span>
+            <p class="font-display font-semibold text-ink">You Make Me Feel Appreciated.</p>
+          </div>
+        </div>
+
+        <blockquote class="highlight-quote my-6">
+          “A genuine friend doesn't just notice your smile; they also notice when your smile is missing.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 7 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="6">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="8">
+            <span>But Somewhere Along the Way, I Changed...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 8 — SOMEWHERE ALONG THE WAY, I CHANGED + JAN 2ND HOPE
+         =================================================================== -->
+    <section
+      id="chapter-8"
+      class="chapter-section chapter-reflection hidden"
+      data-chapter="8"
+      data-title="How I Changed and My January 2nd Hope."
+      aria-labelledby="ch8-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch8-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            What Happened to the Old Kote?
+          </h2>
+        </div>
+
+        <!-- Visual Comparison: Old Kote vs Recent Kote -->
+        <div id="kote-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="compare-card compare-old" id="card-old-kote">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-ink">The Old Kote 😄</h3>
+              <span class="text-2xl" aria-hidden="true">☀️</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-ink">
+              <li class="flex items-center gap-2"><span aria-hidden="true">✨</span> Cheerful and active.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">💬</span> Funny conversations.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">🤭</span> Playful flirting.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">🍃</span> Taking things lightly.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">💛</span> Enjoying little moments.</li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-recent" id="card-recent-kote">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-ink">The Recent Kote 😔</h3>
+              <span class="text-2xl" aria-hidden="true">🌧️</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-inksoft">
+              <li class="flex items-center gap-2"><span aria-hidden="true">•</span> Overthinking.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">•</span> Negative thoughts.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">•</span> Getting frustrated.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">•</span> Unnecessary expectations.</li>
+              <li class="flex items-center gap-2"><span aria-hidden="true">•</span> Less active and cheerful.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Animated Transformation Banner -->
+        <div class="transformation-banner text-center mb-8" id="kote-transformation-banner">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-2">
+            It's Time to Bring Back the Old Kote!
+          </h3>
+          <p class="text-sm sm:text-base text-inksoft mb-4">
+            Less overthinking. More laughter. More patience. More happiness.
+          </p>
+          <button
+            type="button"
+            id="transform-kote-btn"
+            class="cta-soft-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium focus-ring"
+            aria-pressed="false"
+          >
+            <span>Shift Back to the Old Kote ✨</span>
+          </button>
+        </div>
+
+        <article class="paper-card space-y-4 text-ink mb-6">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>Do you remember how I used to be in the beginning?</p>
+          <p>
+            I used to laugh, make funny jokes, tease you, flirt playfully and take everything lightly.
+          </p>
+          <p>Our conversations were so beautiful, and I was genuinely happy.</p>
+          <p>But I don't know exactly what happened to me along the way.</p>
+          <p>
+            I started overthinking everything. I started getting frustrated over small things and taking everything too seriously.
+          </p>
+          <p>
+            Whenever I didn't receive the messages I was expecting from you, I started feeling unhappy.
+          </p>
+          <p>
+            Instead of understanding your situation, I allowed my expectations and negative thoughts to control my emotions.
+          </p>
+          <p>
+            I know you have your own responsibilities, work, personal life and feelings. You cannot always be available to talk to me, and I should have understood that.
+          </p>
+          <p>You never deserved my unnecessary frustration.</p>
+          <p>
+            When you asked me what happened to the old Kote, it made me think about how much I had changed.
+          </p>
+          <p>
+            I realised that I was allowing my overthinking to affect something that was once so beautiful and comfortable.
+          </p>
+          <p>
+            I don't want to lose the happiness, laughter and simplicity of our friendship because of my own mistakes.
+          </p>
+          <p>I miss the old Kote too, Putta Kanda.</p>
+          <p>
+            And I genuinely want to bring him back — the cheerful, funny, active and mischievous Kote who used to make you laugh.
+          </p>
+          <p class="font-medium">Not just for our friendship, but for myself too.</p>
+        </article>
+
+        <blockquote class="highlight-quote my-6">
+          “I don't want my temporary frustrations to affect our beautiful friendship.”
+        </blockquote>
+
+        <!-- Subsection: A Little Hope for January 2nd -->
+        <div class="jan2-subsection mt-10 pt-8 border-t border-purpleaccent/20">
+          <div class="text-center mb-6">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              A Little Hope for January 2nd 🫂
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+            <article class="paper-card space-y-4 text-ink lg:col-span-3">
+              <p class="font-hand text-2xl text-purpleaccent font-semibold">Putta Kanda,</p>
+              <p>
+                I still have a little hope that you might change your mind and come to Bangalore on January 2nd.
+              </p>
+              <p>
+                I would genuinely be so happy to meet you again, spend some beautiful time together, have funny conversations, tease you and laugh like we used to.
+              </p>
+              <p>
+                I want to meet you as the old Kote — cheerful, relaxed and mischievous, without unnecessary frustration or overthinking.
+              </p>
+              <p>I'm really looking forward to creating more beautiful memories with you.</p>
+              <p>
+                But I don't want you to feel pressured. I will respect your decision and your situation.
+              </p>
+              <p>
+                If you come, it will make me really happy. If you can't, I'll understand, ra.
+              </p>
+              <p class="font-medium">
+                Whenever we meet again, I hope we can enjoy our time with the same happiness and comfort we had before. 🫂
+              </p>
+            </article>
+
+            <!-- Special Calendar Card (Gentle Hope, Not an Obligation) -->
+            <aside class="calendar-hope-card lg:col-span-2" aria-label="January 2nd hope card">
+              <div class="calendar-top-strip">
+                <span>🗓️ A Gentle Hope</span>
+              </div>
+              <div class="p-6 text-center space-y-3">
+                <p class="font-display text-xl font-bold text-ink">Hoping to Meet You Again</p>
+                <div class="calendar-date-badge mx-auto">
+                  <p class="font-display text-2xl font-bold text-purpleaccent">2nd January 2027</p>
+                  <p class="text-sm font-medium text-inksoft mt-0.5">Bangalore</p>
+                </div>
+                <p class="text-sm sm:text-base text-ink leading-relaxed">
+                  More laughter, more teasing, more coffee and more beautiful friendship memories.
+                </p>
+                <p class="font-hand text-2xl text-purpleaccent font-bold pt-2">
+                  Hope to see you, Putta Kanda! 🫂
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 8 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="7">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="9">
+            <span>Before That, I Want to Say Sorry...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 9 — MY SINCERE APOLOGY
+         =================================================================== -->
+    <section
+      id="chapter-9"
+      class="chapter-section chapter-apology hidden"
+      data-chapter="9"
+      data-title="My Sincere Apology."
+      aria-labelledby="ch9-heading"
+    >
+      <div class="chapter-container max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <!-- Gentle Animated Apology Envelope Emblem -->
+          <div class="apology-envelope-emblem mx-auto mb-3" aria-hidden="true">
+            <svg viewBox="0 0 90 64" class="w-20 h-14 mx-auto">
+              <rect x="7" y="14" width="76" height="44" rx="8" fill="#FFF4DF" stroke="#75648F" stroke-width="2.4" />
+              <path d="M9 16 L45 41 L81 16" fill="#E8DDF5" stroke="#75648F" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="45" cy="39" r="9" fill="#F8E5A9" stroke="#75648F" stroke-width="1.8" />
+              <text x="45" y="43" text-anchor="middle" font-size="11">🥺</text>
+            </svg>
+          </div>
+          <h2 id="ch9-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            I'm Really Sorry, Putta Kanda 🥺
+          </h2>
+        </div>
+
+        <article class="letter-paper-card apology-letter space-y-4 text-ink">
+          <p class="apology-reveal font-hand text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p class="apology-reveal">I'm really sorry, ra.</p>
+          <p class="apology-reveal">
+            I'm sorry for the times my words, actions and unnecessary frustration hurt you.
+          </p>
+          <p class="apology-reveal">
+            You were always trying to make me feel better, but instead of appreciating your care, I sometimes allowed my negative thoughts and expectations to affect our friendship.
+          </p>
+          <p class="apology-reveal">
+            Whenever I didn't receive the messages I was expecting, I became upset. I know that wasn't fair to you.
+          </p>
+          <p class="apology-reveal">
+            I should have understood your situation, respected your time and appreciated the moments you shared with me.
+          </p>
+          <p class="apology-reveal">
+            You deserve a friend who makes you laugh, comforts you, takes care of you and brings happiness into your life — not someone who adds unnecessary stress.
+          </p>
+          <p class="apology-reveal">I know I made a mistake, and I take responsibility for it.</p>
+          <p class="apology-reveal">
+            I don't want to give excuses for my behaviour. I just want to sincerely apologise and make an effort to correct myself.
+          </p>
+          <p class="apology-reveal">
+            I cannot change what has already happened, but I can change how I behave from now on.
+          </p>
+          <p class="apology-reveal">I don't want to repeat these mistakes again.</p>
+          <p class="apology-reveal">
+            I want our funny conversations, playful flirting, silly jokes, teasing and beautiful friendship to continue with more understanding and happiness.
+          </p>
+          <p class="apology-reveal">
+            I'm not expecting you to forget everything immediately. Take your time, ra.
+          </p>
+          <p class="apology-reveal">
+            I just want you to know that I genuinely regret hurting you and that your friendship means a lot to me.
+          </p>
+          <p class="apology-reveal font-medium">Once again, I'm really sorry, Putta Kanda. 🫂</p>
+          <p class="apology-reveal font-hand text-3xl sm:text-4xl font-bold text-purpleaccent text-right pt-2">
+            — Your Kote.
+          </p>
+        </article>
+
+        <!-- Visual Highlight Card -->
+        <div class="soft-highlight-box text-center my-6">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-ink mb-2">
+            Sorry, Putta Kanda.
+          </h3>
+          <p class="text-sm sm:text-base text-inksoft">
+            I cannot undo my mistakes, but I can learn from them and become a better friend.
+          </p>
+        </div>
+
+        <blockquote class="highlight-quote my-6">
+          “My apology is not just about asking for forgiveness. It's about taking responsibility and making sure my actions reflect my words.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 9 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="8">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="10">
+            <span>My Promises to You...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 10 — MY PROMISES TO YOU
+         =================================================================== -->
+    <section
+      id="chapter-10"
+      class="chapter-section chapter-promises hidden"
+      data-chapter="10"
+      data-title="My Promises."
+      aria-labelledby="ch10-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch10-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            A Better Kote, A Better Friend 🫂
+          </h2>
+        </div>
+
+        <article class="paper-card space-y-3 text-ink mb-6 text-center max-w-2xl mx-auto">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>I don't want my apology to remain just words on this website.</p>
+          <p>I want to show you through my actions how much I value you and our beautiful friendship.</p>
+          <p class="font-medium">Here are a few promises from your Kote.</p>
+        </article>
+
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <p class="text-xs sm:text-sm text-inksoft">Tap any promise card to open it:</p>
+          <button
+            type="button"
+            id="toggle-all-promises-btn"
+            class="text-xs sm:text-sm font-medium text-purpleaccent underline underline-offset-4 hover:text-ink focus-ring rounded px-2 py-1"
+          >
+            Open All Promises
+          </button>
+        </div>
+
+        <!-- Eight Interactive Promise Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8" id="promises-grid">
+          <!-- Promise 1 -->
+          <div class="promise-card" data-promise-card style="--stagger: 0">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-1"
+            >
+              <span class="promise-icon" aria-hidden="true">💬</span>
+              <span class="promise-title">Promise 1 — I Will Always Stay Connected With You 💬</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-1" class="promise-body" hidden>
+              <p>
+                I will make time to talk to you, share my feelings and continue our beautiful conversations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 2 -->
+          <div class="promise-card" data-promise-card style="--stagger: 1">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-2"
+            >
+              <span class="promise-icon" aria-hidden="true">🫂</span>
+              <span class="promise-title">Promise 2 — I Will Take Care of You 🫂</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-2" class="promise-body" hidden>
+              <p>
+                Just like you take care of me when I'm feeling low, I want to be there for you whenever you need someone to listen, understand or comfort you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 3 -->
+          <div class="promise-card" data-promise-card style="--stagger: 2">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-3"
+            >
+              <span class="promise-icon" aria-hidden="true">⭐</span>
+              <span class="promise-title">Promise 3 — I Will Give You More Priority ⭐</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-3" class="promise-body" hidden>
+              <p>
+                I will make more time for you, appreciate your presence and give our friendship the importance it deserves.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 4 -->
+          <div class="promise-card" data-promise-card style="--stagger: 3">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-4"
+            >
+              <span class="promise-icon" aria-hidden="true">🌱</span>
+              <span class="promise-title">Promise 4 — I Will Change Myself 🌱</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-4" class="promise-body" hidden>
+              <p>
+                I will work on my negative thoughts, overthinking, frustration and unnecessary expectations. I genuinely want to become a better version of myself.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 5 -->
+          <div class="promise-card" data-promise-card style="--stagger: 4">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-5"
+            >
+              <span class="promise-icon" aria-hidden="true">😜</span>
+              <span class="promise-title">Promise 5 — I Will Bring Back the Old Kote 😜</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-5" class="promise-body" hidden>
+              <p>
+                The funny Kote, the cheerful Kote, the mischievous Kote who used to tease you, flirt playfully and make you laugh.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 6 -->
+          <div class="promise-card" data-promise-card style="--stagger: 5">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-6"
+            >
+              <span class="promise-icon" aria-hidden="true">🤝</span>
+              <span class="promise-title">Promise 6 — I Will Understand You Better 🤝</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-6" class="promise-body" hidden>
+              <p>
+                I will respect your feelings, your responsibilities, your time and your personal space.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 7 -->
+          <div class="promise-card" data-promise-card style="--stagger: 6">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-7"
+            >
+              <span class="promise-icon" aria-hidden="true">🌈</span>
+              <span class="promise-title">Promise 7 — I Will Not Repeat My Mistakes 🌈</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-7" class="promise-body" hidden>
+              <p>
+                I will learn from what happened and make a genuine effort not to hurt you again through my words or actions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promise 8 -->
+          <div class="promise-card" data-promise-card style="--stagger: 7">
+            <button
+              type="button"
+              class="promise-trigger focus-ring"
+              aria-expanded="false"
+              aria-controls="promise-body-8"
+            >
+              <span class="promise-icon" aria-hidden="true">💛</span>
+              <span class="promise-title">Promise 8 — I Will Cherish Our Friendship 💛</span>
+              <span class="promise-chevron" aria-hidden="true">+</span>
+            </button>
+            <div id="promise-body-8" class="promise-body" hidden>
+              <p>
+                I will appreciate your care, your kindness, our funny conversations and every beautiful memory we create together.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <article class="paper-card space-y-3 text-ink text-center max-w-2xl mx-auto">
+          <p>I may not change everything overnight, but I will definitely work on myself.</p>
+          <p class="font-medium">
+            You have been a wonderful friend to me, Putta Kanda, and I want to become a wonderful friend to you too.
+          </p>
+        </article>
+
+        <blockquote class="highlight-quote my-6">
+          “Not just promises to make you happy today, but genuine efforts to become a better friend every day.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 10 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="9">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="11">
+            <span>What Our Friendship Means to Me...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 11 — WHAT OUR PURE FRIENDSHIP MEANS TO ME
+         =================================================================== -->
+    <section
+      id="chapter-11"
+      class="chapter-section chapter-friendship hidden"
+      data-chapter="11"
+      data-title="Our Pure Friendship."
+      aria-labelledby="ch11-heading"
+    >
+      <div class="chapter-container max-w-4xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch11-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            A Friendship I Truly Value 💛
+          </h2>
+        </div>
+
+        <!-- Friendship Ingredients Grid -->
+        <div class="mb-8">
+          <h3 class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold text-center mb-4">
+            What Makes Our Friendship Special
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">😂</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Endless Laughter 😂</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">😜</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Playful Flirting 😜</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">🤭</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Funny Teasing 🤭</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">🫂</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Genuine Care 🫂</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">🤝</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Mutual Understanding 🤝</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">☕</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Beautiful Memories ☕</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">🌻</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Comfort and Happiness 🌻</span>
+            </div>
+            <div class="ingredient-tile">
+              <span class="ingredient-emoji" aria-hidden="true">💛</span>
+              <span class="font-medium text-sm sm:text-base text-ink">Pure Friendship 💛</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="paper-card space-y-4 text-ink mb-6">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>For me, our friendship is something genuinely special.</p>
+          <p>It's not just about talking every day, exchanging messages or spending time together.</p>
+          <p>
+            It's about the comfort of being ourselves, sharing our feelings, laughing over silly things, teasing each other and knowing that someone genuinely cares.
+          </p>
+          <p>
+            I enjoy our funny conversations, our playful flirting, our little arguments and the way we can make each other laugh.
+          </p>
+          <p>
+            But beyond all those things, what I appreciate most is your genuine care and understanding.
+          </p>
+          <p>When I was feeling low, you noticed.</p>
+          <p>When I was overthinking, you comforted me.</p>
+          <p>When I stopped being myself, you reminded me of the person I used to be.</p>
+          <p>That's what makes our friendship so beautiful to me.</p>
+          <p>
+            I don't want our friendship to become complicated because of unnecessary expectations, misunderstandings or frustration.
+          </p>
+          <p>
+            I want it to remain pure, comfortable, cheerful and filled with mutual care and respect.
+          </p>
+          <p>
+            I want you to feel free to share your happiness, sadness, problems, funny stories and even the silliest things with me.
+          </p>
+          <p>
+            Just as you told me, “You have me,” I want you to remember that you have me too.
+          </p>
+          <p>
+            Whenever you need a friend to listen, support you, comfort you or simply make you laugh, I want to be that friend.
+          </p>
+          <p>I'm genuinely grateful that our paths crossed.</p>
+          <p>
+            From that Mysuru trip to our Instagram conversations and all the beautiful moments that followed, I'm happy that I got to know you, Shambhavi.
+          </p>
+          <p class="font-medium">
+            Thank you for being my Putta Kanda and such a wonderful friend. 🫂
+          </p>
+        </article>
+
+        <!-- Special Highlight -->
+        <div class="special-you-have-me-card text-center my-6">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
+            You Have Me, Too. 🫂
+          </h3>
+          <p class="text-sm sm:text-base text-inksoft max-w-xl mx-auto">
+            Not because we have to talk every day, but because genuine friendship means caring for each other, even when we are apart.
+          </p>
+        </div>
+
+        <blockquote class="highlight-quote my-6">
+          “Among all our funny talks, playful flirting and silly jokes, the most beautiful thing we share is our pure friendship.”
+        </blockquote>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 11 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="10">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-go-chapter="12">
+            <span>One Last Thing, Putta Kanda...</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 12 — FINAL MESSAGE AND FRIENDSHIP HUG
+         =================================================================== -->
+    <section
+      id="chapter-12"
+      class="chapter-section chapter-final hidden"
+      data-chapter="12"
+      data-title="One Last Thing."
+      aria-labelledby="ch12-heading"
+    >
+      <div class="chapter-container max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <div class="text-center mb-6">
+          <h2 id="ch12-heading" class="font-display text-2xl sm:text-4xl font-bold text-ink">
+            Thank You for Being My Friend
+          </h2>
+        </div>
+
+        <article class="paper-card space-y-4 text-ink mb-8">
+          <p class="font-hand text-2xl sm:text-3xl text-purpleaccent font-semibold">Putta Kanda,</p>
+          <p>If you've reached this part, thank you for taking the time to read everything.</p>
+          <p>
+            From our Mysuru trip, the coffee, pav bhaji and badam milk, to getting your Instagram ID, our funny conversations, playful flirting, teasing and endless laughter — every little memory is special to me.
+          </p>
+          <p>Thank you for spending your valuable time with me.</p>
+          <p>Thank you for making me laugh.</p>
+          <p>Thank you for noticing when I wasn't okay.</p>
+          <p>Thank you for comforting me when I was feeling low.</p>
+          <p>Thank you for reminding me of the cheerful person I used to be.</p>
+          <p>And most importantly, thank you for being such a wonderful friend.</p>
+          <p>I'm really sorry for the moments my words, actions or frustration hurt you.</p>
+          <p>I know I made mistakes, and I genuinely want to correct them.</p>
+          <p>
+            I want to bring back the old Kote — more laughter, more funny talks, more playful teasing, more happiness and less overthinking.
+          </p>
+          <p>
+            I hope to see you in Bangalore on January 2nd. I would be really happy to spend more beautiful moments with you, whenever you're comfortable.
+          </p>
+          <p>Remember those three words you told me?</p>
+          <p class="font-display text-xl text-purpleaccent font-semibold">“You have me.”</p>
+          <p>Today, I want to tell you the same thing.</p>
+
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-ink py-2">
+            You have me, too, Putta Kanda.
+          </h3>
+
+          <p>
+            As a friend who genuinely cares about you, appreciates you and wishes for your happiness.
+          </p>
+          <p>Let's keep our friendship beautiful, pure and filled with laughter.</p>
+          <p>Once again, I'm really sorry, ra.</p>
+          <p>And thank you for being you.</p>
+          <p class="font-medium">Keep smiling, Shambhavi. 😊</p>
+          <p class="font-hand text-3xl sm:text-4xl font-bold text-purpleaccent text-right pt-2">
+            — Your Kote.
+          </p>
+        </article>
+
+        <!-- Final Interactive Friendship Hug Surprise -->
+        <div class="hug-surprise-card text-center relative overflow-hidden mb-8" id="hug-surprise-card">
+          <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+          <!-- Large Animated Friendship Hug SVG Illustration -->
+          <div class="hug-illustration-wrap mx-auto mb-4" id="hug-illustration">
+            <svg viewBox="0 0 220 150" class="w-48 h-32 mx-auto" role="img" aria-label="Warm animated friendship hug illustration">
+              <circle cx="110" cy="75" r="64" fill="#F8E5A9" opacity="0.45" class="hug-aura" />
+              <circle cx="110" cy="75" r="48" fill="#E8DDF5" opacity="0.65" />
+              <!-- Left Friend -->
+              <g class="hug-friend-left">
+                <circle cx="88" cy="54" r="16" fill="#FFF4DF" stroke="#75648F" stroke-width="2.5" />
+                <path d="M62 114 C62 84 82 76 102 86 L108 114 Z" fill="#DCEAF7" stroke="#75648F" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M84 49 Q88 53 92 49" fill="none" stroke="#75648F" stroke-width="2" stroke-linecap="round" />
+                <!-- Reaching arm -->
+                <path d="M96 90 Q116 86 126 95" fill="none" stroke="#75648F" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <!-- Right Friend -->
+              <g class="hug-friend-right">
+                <circle cx="132" cy="54" r="16" fill="#FFF4DF" stroke="#75648F" stroke-width="2.5" />
+                <path d="M158 114 C158 84 138 76 118 86 L112 114 Z" fill="#E8DDF5" stroke="#75648F" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M128 49 Q132 53 136 49" fill="none" stroke="#75648F" stroke-width="2" stroke-linecap="round" />
+                <!-- Reaching arm -->
+                <path d="M124 90 Q104 86 94 95" fill="none" stroke="#75648F" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <!-- Floating warmth stars -->
+              <path d="M110 22 L112 28 L118 30 L112 32 L110 38 L108 32 L102 30 L108 28 Z" fill="#F8E5A9" stroke="#75648F" stroke-width="1.3" class="hug-sparkle" />
+            </svg>
+          </div>
+
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
+            A Big Friendship Hug! 🫂
+          </h3>
+          <p class="text-sm sm:text-base text-inksoft mb-5">
+            One last little surprise from your Kote.
+          </p>
+
+          <button
+            type="button"
+            id="receive-hug-btn"
+            class="cta-primary-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium text-base sm:text-lg shadow-md focus-ring"
+            aria-expanded="false"
+            aria-controls="hug-reveal-message"
+          >
+            <span>Receive My Friendship Hug 🫂</span>
+          </button>
+
+          <div id="hug-floating-zone" class="hug-floating-zone" aria-hidden="true"></div>
+
+          <!-- Revealed Post-Hug Message -->
+          <div id="hug-reveal-message" class="hug-reveal-box hidden mt-6 pt-6 border-t border-purpleaccent/20" aria-live="polite">
+            <h4 class="font-display text-2xl sm:text-3xl font-bold text-purpleaccent mb-2">
+              Keep Smiling, Putta Kanda!
+            </h4>
+            <p class="text-base sm:text-lg text-ink max-w-lg mx-auto mb-2">
+              Sending you a big virtual hug, lots of happiness and a promise to bring back your funny old Kote.
+            </p>
+            <p class="font-hand text-3xl text-purpleaccent font-bold">
+              Thank you for being my friend. 💛
+            </p>
+          </div>
+        </div>
+
+        <blockquote class="highlight-quote my-6">
+          “Beautiful memories behind us, a meaningful friendship between us, and hopefully many more happy moments ahead.”
+        </blockquote>
+
+        <!-- Storybook Footer -->
+        <footer class="storybook-footer text-center py-6 px-4 rounded-2xl mb-6">
+          <p class="font-display text-lg font-semibold text-ink">
+            Especially for Shambhavi, from your Kote.
+          </p>
+          <p class="text-sm text-inksoft mt-1 mb-5">
+            Made with genuine care, gratitude and friendship.
+          </p>
+          <button
+            type="button"
+            id="restart-story-btn"
+            class="cta-soft-btn inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm sm:text-base focus-ring"
+          >
+            <span>Revisit Our Beautiful Story</span>
+          </button>
+        </footer>
+
+        <nav class="chapter-nav-footer" aria-label="Chapter 12 navigation">
+          <button type="button" class="nav-btn nav-prev focus-ring" data-go-chapter="11">
+            <span aria-hidden="true">←</span>
+            <span>Previous</span>
+          </button>
+          <span class="nav-progress-dots" data-chapter-dots></span>
+          <button type="button" class="nav-btn nav-next focus-ring" data-restart-story>
+            <span>Revisit Our Beautiful Story</span>
+            <span aria-hidden="true">↺</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Optional Background Music Control (Never Autoplays; Hides if Audio Missing) -->
+  <div id="music-control-wrap" class="music-control-wrap">
+    <audio id="bg-music-audio" preload="metadata" loop>
+      <source src="assets/music/friendship-theme.wav" type="audio/wav" />
+    </audio>
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="music-toggle-btn focus-ring"
+      aria-pressed="false"
+      aria-label="Play gentle instrumental background music"
+      title="Play gentle friendship music"
+    >
+      <img src="assets/icons/music-note.svg" alt="" class="w-6 h-6 shrink-0" aria-hidden="true" />
+      <span id="music-status-label" class="text-xs sm:text-sm font-medium">Music: Off</span>
+    </button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
